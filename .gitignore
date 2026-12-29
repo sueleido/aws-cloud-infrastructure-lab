@@ -1,0 +1,8 @@
+# AWS credentials & local state
+.aws/
+*.pem
+*.key
+*.secret
+.env
+*.local
+.DS_Store

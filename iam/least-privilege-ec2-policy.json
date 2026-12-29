@@ -1,0 +1,41 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowReadAppArtifactsFromSpecificBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::example-app-artifacts-bucket",
+        "arn:aws:s3:::example-app-artifacts-bucket/releases/*"
+      ]
+    },
+    {
+      "Sid": "AllowCloudWatchLogsEmission",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogStreams"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:*:log-group:/aws/app/*"
+    },
+    {
+      "Sid": "AllowCloudWatchCustomMetricsScoped",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:PutMetricData"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "cloudwatch:namespace": "CustomApp/Metrics"
+        }
+      }
+    }
+  ]
+}
